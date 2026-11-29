@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Márcio Maker — Beauty Tech · Full Stack com IA · UX · Produtos Digitais</title>
+    <meta name="description" content="Márcio Maker — Tecnologia que entende de beleza. Produtos digitais, inteligência artificial e experiências que aproximam tecnologia e mercado." />
+    <meta name="author" content="Márcio Maker" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Márcio Maker — Beauty Tech · Full Stack com IA · UX" />
+    <meta property="og:description" content="Tecnologia que entende de beleza. Produtos que fazem sentido." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="theme-color" content="#FAF7F2" />
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='4' width='16' height='16' rx='1' fill='none' stroke='%23B8956A' stroke-width='2' transform='rotate(45 12 12)'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('portfolio-theme');
+                var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = savedTheme || (systemDark ? 'dark' : 'light');
+            } catch (e) { document.documentElement.dataset.theme = 'light'; }
+        })();
+    </script>
+    <style>
+        /* ============================================================
+           TOKENS — paleta editorial premium (inalterada)
+           ============================================================ */
+        :root {
+            --paper: #FAF7F2;
+            --paper-alt: #F2EDE6;
+            --ink: #0E0E10;
+            --ink-soft: #3A3630;
+            --ink-mute: #6B6560;
+            --gold: #B8956A;
+            --gold-soft: rgba(184, 149, 106, 0.12);
+            --line: rgba(14, 14, 16, 0.10);
+            --line-strong: rgba(14, 14, 16, 0.22);
+
+            --display: 'Cormorant Garamond', Georgia, serif;
+            --body: 'Inter', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+
+            --nav-h: 64px;
+            --container: min(1080px, 100% - 48px);
+            --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+            --fs-hero: clamp(2.4rem, 6.5vw, 4.4rem);
+            --fs-section: clamp(1.6rem, 3.4vw, 2.6rem);
+            --fs-card-title: clamp(1.2rem, 2vw, 1.5rem);
+            --fs-body: clamp(0.95rem, 1.4vw, 1.06rem);
+            --fs-small: 0.78rem;
+            --fs-label: 0.68rem;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 18px; background: var(--paper); }
+        body {
+            font-family: var(--body);
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        img, svg { display: block; max-width: 100%; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+
+        .container { width: var(--container); margin-inline: auto; }
+
+        h1, h2, h3, h4 {
+            font-family: var(--display);
+            font-weight: 300;
+            line-height: 1.15;
+            letter-spacing: -0.005em;
+            color: var(--ink);
+        }
+        h1 { font-size: var(--fs-hero); }
+        h2 { font-size: var(--fs-section); margin-bottom: 0.6em; }
+        h3 { font-size: var(--fs-card-title); }
+        em { font-style: italic; color: var(--gold); }
+        p { color: var(--ink-soft); font-weight: 300; }
+
+        .section-label {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: var(--fs-label);
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+            margin-bottom: 14px;
+        }
+        .section-label::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: var(--nav-h);
+            z-index: 100;
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav .container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-logo {
+            font-family: var(--display);
+            font-size: 1.2rem;
+            letter-spacing: 0.06em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo .dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--gold); display: inline-block;
+        }
+        .nav-links { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
+        .nav-links a {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+            transition: color .3s var(--ease);
+        }
+        .nav-links a:hover { color: var(--ink); text-decoration: none; }
+        @media (max-width: 860px) {
+            .nav-links { display: none; }
+            .nav .container { justify-content: center; }
+        }
+
+        section {
+            padding-block: clamp(72px, 10vw, 120px);
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: var(--nav-h);
+        }
+        section:last-of-type { border-bottom: none; }
+
+        /* HERO */
+        .hero {
+            padding-top: calc(var(--nav-h) + clamp(48px, 8vw, 96px));
+            padding-bottom: clamp(72px, 10vw, 120px);
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content { max-width: 880px; }
+        .hero h1 { margin-bottom: 28px; }
+        .hero .lead {
+            font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+            color: var(--ink-soft);
+            max-width: 640px;
+            margin-bottom: 24px;
+            line-height: 1.65;
+        }
+        .hero .concept {
+            font-family: var(--display);
+            font-style: italic;
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--ink);
+            border-left: 2px solid var(--gold);
+            padding-left: 18px;
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+        .hero-tags span {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            border: 1px solid var(--line-strong);
+            padding: 6px 14px;
+            border-radius: 100px;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        /* BOTÕES */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 13px 26px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: var(--paper);
+            cursor: pointer;
+            transition: all .3s var(--ease);
+        }
+        .btn:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink);
+            text-decoration: none;
+        }
+        .btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+        .btn--ghost:hover { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); }
+
+        /* SOBRE */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: start;
+        }
+        @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+        .about-left h2 { margin-bottom: 20px; }
+        .about-left .meta {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--ink-mute);
+            line-height: 1.9;
+        }
+        .about-left .meta strong { color: var(--ink); font-weight: 500; }
+        .about-right p { font-size: var(--fs-body); margin-bottom: 18px; }
+        .about-right p:last-child { margin-bottom: 0; }
+        .about-right strong { color: var(--ink); font-weight: 500; }
+        .about-right .skills-line {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            color: var(--ink-mute);
+            line-height: 1.9;
+        }
+        .about-right .skills-line strong { color: var(--ink); }
+        .about-traits {
+            margin-top: 24px;
+            padding: 20px 22px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--paper-alt);
+        }
+        .about-traits h4 {
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+        .about-traits ul { list-style: none; }
+        .about-traits li {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            padding: 4px 0 4px 18px;
+            position: relative;
+            line-height: 1.55;
+        }
+        .about-traits li::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 13px;
+            width: 8px; height: 1px;
+            background: var(--gold);
+        }
+
+        /* SECTION HEAD */
+        .section-head { max-width: 720px; margin-bottom: 48px; }
+        .section-head p { font-size: var(--fs-body); color: var(--ink-soft); }
+
+        /* PROJETOS */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+        }
+        .project-card {
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-md);
+            background: var(--paper);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: border-color .3s var(--ease), transform .3s var(--ease);
+        }
+        .project-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+        .project-media {
+            aspect-ratio: 16 / 10;
+            background: var(--paper-alt);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .project-media img { width: 100%; height: 100%; object-fit: cover; }
+        .project-media .placeholder {
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+            text-align: center;
+            padding: 0 16px;
+            line-height: 1.6;
+        }
+        .project-media .placeholder strong {
+            display: block;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .project-body {
+            padding: 26px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+        .project-body .p-tag {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .project-body h3 { font-size: 1.45rem; }
+        .project-body p { font-size: 0.95rem; color: var(--ink-soft); }
+        .project-body .p-status {
+            margin-top: auto;
+            padding-top: 12px;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+            border-top: 1px solid var(--line);
+        }
+        .project-body .p-status strong { color: var(--ink); font-weight: 500; }
+
+        /* LABORATÓRIO */
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1px;
+            background: var(--line-strong);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .lab-cell {
+            background: var(--paper);
+            padding: 28px 24px;
+            transition: background .3s var(--ease);
+        }
+        .lab-cell:hover { background: var(--paper-alt); }
+        .lab-cell h3 { font-size: 1.15rem; margin-bottom: 6px; }
+        .lab-cell p { font-size: 0.86rem; color: var(--ink-mute); line-height: 1.6; }
+
+        /* COMPETÊNCIAS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1px;
+            background: var(--line-strong);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .skill-cell { background: var(--paper); padding: 30px 28px; }
+        .skill-cell h3 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+        .skill-group { margin-bottom: 16px; }
+        .skill-group:last-child { margin-bottom: 0; }
+        .skill-group h5 {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+        .skill-group h5.in-use { color: var(--gold); }
+        .skill-group ul { list-style: none; }
+        .skill-group li {
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            color: var(--ink-soft);
+            padding: 3px 0;
+            line-height: 1.5;
+        }
+        .skill-group.study li { color: var(--ink-mute); }
+
+        /* DIFERENCIAIS */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .diff-card {
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-md);
+            padding: 28px 26px;
+            background: var(--paper);
+            transition: border-color .3s var(--ease);
+        }
+        .diff-card:hover { border-color: var(--gold); }
+        .diff-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .diff-card p { font-size: 0.94rem; color: var(--ink-soft); }
+
+        /* TRAJETÓRIA */
+        .timeline { margin-top: 8px; }
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 32px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        @media (max-width: 640px) {
+            .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+        }
+        .timeline-year {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            padding-top: 3px;
+        }
+        .timeline-content h3 { font-size: 1.2rem; margin-bottom: 4px; }
+        .timeline-content p { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.65; }
+
+        /* CONTATO */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: start;
+        }
+        @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+        .contact-left h2 { margin-bottom: 18px; }
+        .contact-left p { font-size: var(--fs-body); max-width: 360px; margin-bottom: 28px; }
+        .contact-links { display: flex; flex-direction: column; }
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+            transition: color .3s var(--ease), padding-left .3s var(--ease);
+        }
+        .contact-links a:hover {
+            color: var(--ink);
+            padding-left: 8px;
+            text-decoration: none;
+            border-color: var(--gold);
+        }
+        .contact-links a .arrow { color: var(--gold); transition: transform .3s var(--ease); }
+        .contact-links a:hover .arrow { transform: translate(4px, -4px); }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            background: var(--paper-alt);
+        }
+        .contact-form .field { display: flex; flex-direction: column; gap: 6px; }
+        .contact-form label {
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+        }
+        .contact-form input,
+        .contact-form textarea {
+            font-family: var(--body);
+            font-size: 0.95rem;
+            color: var(--ink);
+            background: var(--paper);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            outline: none;
+            width: 100%;
+            transition: border-color .3s var(--ease);
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus { border-color: var(--gold); }
+        .contact-form textarea { min-height: 120px; resize: vertical; }
+        .contact-form .btn { align-self: flex-start; }
+        .form-note {
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.06em;
+            color: var(--ink-mute);
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        .footer { border-top: 1px solid var(--line); padding: 32px 0; }
+        .footer .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .footer-name { font-family: var(--display); font-size: 1rem; letter-spacing: 0.06em; color: var(--ink); }
+        .footer-tagline {
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+        }
+        .footer-copy { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--ink-mute); }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease);
+        }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+
+        /* DEMONSTRAÇÃO MOBILE-FIRST — imagens fictícias e navegação compacta */
+        .nav .container { position: relative; }
+        .nav-toggle { display: none; border: 1px solid var(--line-strong); background: transparent; border-radius: 8px; width: 42px; height: 42px; padding: 10px; cursor: pointer; }
+        .nav-toggle span { display: block; height: 1px; background: var(--ink); margin: 5px 0; transition: transform .2s ease; }
+        .hero { min-height: auto; }
+        .hero-layout { width: 100%; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: clamp(28px, 6vw, 76px); align-items: center; }
+        .hero-content { max-width: none; }
+        .hero-visual { position: relative; width: 100%; max-width: 440px; justify-self: end; border-radius: 180px 180px 14px 14px; overflow: hidden; background: var(--paper-alt); border: 1px solid var(--line); }
+        .hero-visual img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+        .hero-visual figcaption { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px 16px; background: var(--paper); }
+        .hero-visual figcaption span, .timeline-visual figcaption { font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; color: var(--ink-mute); }
+        .hero-visual figcaption strong { font-weight: 500; font-size: .84rem; color: var(--ink); }
+        .project-media { isolation: isolate; }
+        .project-media img { transition: transform .5s var(--ease); }
+        .project-card:hover .project-media img { transform: scale(1.035); }
+        .demo-stamp { position: absolute; z-index: 2; left: 12px; bottom: 12px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; color: white; background: rgba(14,14,16,.68); font-family: var(--mono); font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; }
+        .lab-feature { display: grid; grid-template-columns: 1.1fr .9fr; align-items: stretch; margin: 0 0 28px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--paper-alt); }
+        .lab-feature > img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; }
+        .lab-feature-copy { align-self: center; padding: clamp(22px, 4vw, 42px); }
+        .lab-feature-copy .section-label { margin-bottom: 12px; }
+        .lab-feature-copy h3 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 12px; }
+        .lab-feature-copy p { font-size: .92rem; }
+        .timeline-visual { margin: 0 0 24px; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--paper-alt); }
+        .timeline-visual img { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; }
+        .timeline-visual figcaption { padding: 10px 14px; }
+        @media (max-width: 860px) {
+            .nav .container { justify-content: space-between; }
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0; padding: 12px 20px 16px; flex-direction: column; gap: 0; background: rgba(250,247,242,.98); border-bottom: 1px solid var(--line); box-shadow: 0 12px 20px rgba(14,14,16,.06); }
+            .nav-links.is-open { display: flex; }
+            .nav-links a { display: block; padding: 11px 0; }
+            .hero-layout { grid-template-columns: 1fr; gap: 28px; }
+            .hero-visual { max-width: 100%; justify-self: stretch; border-radius: 130px 130px 12px 12px; }
+            .hero-visual img { aspect-ratio: 4 / 3; object-position: center 35%; }
+        }
+        @media (max-width: 640px) {
+            :root { --container: min(100% - 36px, 520px); }
+            html { font-size: 16px; }
+            .nav { height: 60px; }
+            .hero { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 68px; }
+            .hero h1 { font-size: clamp(2.45rem, 12vw, 3.55rem); margin-bottom: 18px; }
+            .hero .lead { font-size: 1rem; margin-bottom: 18px; }
+            .hero .concept { font-size: 1.12rem; margin-bottom: 24px; }
+            .hero-tags { margin-bottom: 26px; }
+            .hero-actions { display: grid; grid-template-columns: 1fr; }
+            .hero-actions .btn { justify-content: center; }
+            .hero-layout { gap: 24px; }
+            .hero-visual img { aspect-ratio: 4 / 3; }
+            .project-grid { grid-template-columns: 1fr; gap: 18px; }
+            .project-body { padding: 20px 20px 22px; }
+            .lab-feature { grid-template-columns: 1fr; }
+            .lab-feature > img { min-height: 0; aspect-ratio: 4 / 3; }
+            .lab-feature-copy { padding: 22px; }
+            .timeline-visual img { aspect-ratio: 4 / 3; }
+            .contact-form { padding: 22px; }
+            .footer .container { align-items: flex-start; flex-direction: column; }
+        }
+
+
+        /* INTERAÇÕES */
+        .scroll-progress { position: fixed; z-index: 200; inset: 0 0 auto; height: 3px; pointer-events: none; background: transparent; }
+        .scroll-progress span { display: block; width: 0; height: 100%; background: var(--gold); transform-origin: left; }
+        .project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -18px 0 28px; }
+        .filter-chip { padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink-soft); font: 500 .72rem var(--body); cursor: pointer; transition: .2s ease; }
+        .filter-chip:hover, .filter-chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+        .filter-chip:focus-visible, .project-open:focus-visible, .gallery-controls button:focus-visible, .gallery-zoom:focus-visible, .dialog-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        .project-card[hidden] { display: none !important; }
+        .project-open { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 13px 0 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 .72rem var(--mono); text-align: left; cursor: pointer; }
+        .project-open span { color: var(--gold); transition: transform .2s ease; }
+        .project-open:hover span { transform: translate(3px,-3px); }
+        .lab-gallery { position: relative; margin: 0; min-height: 270px; overflow: hidden; background: var(--paper-alt); }
+        .lab-gallery img { width: 100%; height: 100%; min-height: 270px; object-fit: cover; transition: opacity .2s ease; }
+        .gallery-zoom { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: white; background: rgba(14,14,16,.62); font-size: 1.1rem; cursor: pointer; }
+        .gallery-controls { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+        .gallery-controls button { width: 42px; height: 42px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.2rem; cursor: pointer; transition: .2s ease; }
+        .gallery-controls button:hover { color: var(--paper); background: var(--ink); }
+        .gallery-controls span { min-width: 45px; color: var(--ink-mute); font: .68rem var(--mono); text-align: center; }
+        .project-dialog { position: fixed; inset: 50% auto auto 50%; transform: translate(-50%,-50%); width: min(920px, calc(100% - 28px)); max-height: min(88vh, 760px); padding: 0; border: 1px solid var(--line-strong); border-radius: 16px; color: var(--ink); background: var(--paper); box-shadow: 0 24px 90px rgba(14,14,16,.28); overflow: auto; }
+        .project-dialog::backdrop { background: rgba(14,14,16,.62); backdrop-filter: blur(5px); }
+        .dialog-layout { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 360px; }
+        .dialog-media { display: grid; align-items: center; background: var(--paper-alt); min-height: 300px; }
+        .dialog-media img, .dialog-media video { display: block; width: 100%; max-height: 72vh; object-fit: contain; }
+        .dialog-media video[hidden], .dialog-media img[hidden] { display: none; }
+        .dialog-copy { align-self: center; padding: clamp(24px, 4vw, 48px); }
+        .dialog-copy h2 { margin: 10px 0 14px; }
+        .dialog-copy p { font-size: .94rem; }
+        .video-note { margin-top: 22px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: 8px; font-size: .76rem !important; }
+        .video-note code { color: var(--ink); font-size: .72rem; overflow-wrap: anywhere; }
+        .dialog-close { position: sticky; z-index: 3; float: right; top: 12px; margin: 12px 12px -50px 0; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 50%; background: rgba(250,247,242,.94); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+        @media (max-width: 700px) {
+            .project-filters { margin: -14px 0 22px; }
+            .lab-feature { grid-template-columns: 1fr; }
+            .lab-gallery, .lab-gallery img { min-height: 0; aspect-ratio: 4 / 3; }
+            .dialog-layout { grid-template-columns: 1fr; }
+            .dialog-media { min-height: 0; }
+            .dialog-media img, .dialog-media video { max-height: 44vh; aspect-ratio: 4 / 3; }
+            .dialog-copy { padding: 24px 22px 28px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .filter-chip, .project-open span, .gallery-controls button, .lab-gallery img { transition: none !important; } }
+
+
+        /* MODO ESCURO */
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --paper: #171614;
+            --paper-alt: #211F1B;
+            --ink: #F5F0E8;
+            --ink-soft: #D6CEC2;
+            --ink-mute: #AAA092;
+            --gold: #D3AE78;
+            --gold-soft: rgba(211, 174, 120, .14);
+            --line: rgba(245, 240, 232, .11);
+            --line-strong: rgba(245, 240, 232, .23);
+        }
+        html, body { background-color: var(--paper); color: var(--ink); }
+        body, .nav, .project-card, .lab-cell, .diff-card, .skill-cell, .contact-form, .project-dialog {
+            transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+        }
+        .nav { background: rgba(250, 247, 242, .88); }
+        :root[data-theme="dark"] .nav { background: rgba(23, 22, 20, .90); }
+        .theme-toggle {
+            margin-left: auto; display: grid; place-items: center; width: 42px; height: 42px;
+            flex: 0 0 auto; border: 1px solid var(--line-strong); border-radius: 50%;
+            background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+        }
+        .theme-toggle:hover { background: var(--gold-soft); border-color: var(--gold); transform: rotate(-8deg); }
+        .theme-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .theme-icon--sun { display: none; }
+        .theme-icon--moon { display: block; }
+        :root[data-theme="dark"] .theme-icon--sun { display: block; }
+        :root[data-theme="dark"] .theme-icon--moon { display: none; }
+        .nav-links { margin-left: 18px; }
+        :root[data-theme="dark"] .nav-links { background: rgba(23, 22, 20, .98); box-shadow: 0 12px 20px rgba(0, 0, 0, .26); }
+        :root[data-theme="dark"] .dialog-close { background: rgba(33, 31, 27, .96); }
+        :root[data-theme="dark"] input::placeholder,
+        :root[data-theme="dark"] textarea::placeholder { color: #958B7E; }
+        @media (max-width: 860px) {
+            .nav-links { margin-left: 0; }
+            .theme-toggle { margin-left: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="Navegação principal">
+        <div class="container">
+            <a href="#hero" class="nav-logo" aria-label="Márcio Maker — início">
+                <span class="dot" aria-hidden="true"></span> Márcio Maker
+            </a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+                <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.4A8.5 8.5 0 0 1 9.6 3.6 8.7 8.7 0 1 0 20.4 14.4Z"/></svg>
+                <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </button>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+                <span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#laboratorio">Laboratório</a></li>
+                <li><a href="#competencias">Competências</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#trajetoria">Trajetória</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- 01 — HERO -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-layout">
+                <div class="hero-content reveal">
+                    <span class="section-label">Beauty Tech · Full Stack com IA · UX</span>
+                    <h1>Conectando tecnologia,<br><em>criatividade e experiência.</em></h1>
+                    <p class="lead">
+                        Desenvolvimento de produtos digitais, inteligência artificial e experiências que aproximam tecnologia e mercado.
+                    </p>
+                    <p class="concept">
+                        “Tecnologia que entende de beleza. Produtos que fazem sentido.”
+                    </p>
+                    <div class="hero-tags" aria-label="Especialidades">
+                        <span>Beauty Tech</span>
+                        <span>Full Stack com IA</span>
+                        <span>UX & Produto</span>
+                        <span>IA Generativa</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#projetos" class="btn">Ver projetos</a>
+                        <a href="#contato" class="btn btn--ghost">Entrar em contato</a>
+                    </div>
+                </div>
+                <figure class="hero-visual reveal">
+                    <img src="assets/hero-retrato-ficticio.jpg" alt="Retrato fictício de demonstração: profissional criativo em um estúdio de beleza e tecnologia" fetchpriority="high">
+                    <figcaption><span>Imagem fictícia para demonstração</span><strong>Substitua pelo seu retrato</strong></figcaption>
+                </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 — SOBRE MIM -->
+        <section id="sobre">
+            <div class="container">
+                <span class="section-label">02 — Sobre mim</span>
+                <div class="about-grid">
+                    <div class="about-left reveal">
+                        <h2>Márcio<br><em>Maker</em></h2>
+                        <p class="meta">
+                            <strong>Beauty Tech</strong><br>
+                            Full Stack com IA<br>
+                            UX · Produtos Digitais<br>
+                            IA Generativa
+                        </p>
+                    </div>
+                    <div class="about-right reveal">
+                        <p>
+                            Minha trajetória começou na <strong>Administração</strong>, passou pela prática do <strong>salão de beleza desde 2004</strong> — visagismo, cortes e colorimetria — e, em 2026, se expandiu para a <strong>formação Full Stack com Inteligência Artificial</strong>.
+                        </p>
+                        <p>
+                            Não vejo essas áreas como etapas separadas, mas como <strong>camadas que se integram</strong>. A experiência de mercado me deu leitura de pessoas e de negócio; a formação em Administração trouxe visão de processo; a tecnologia e a IA abriram o caminho para transformar esse repertório em <strong>produtos digitais</strong>.
+                        </p>
+                        <p>
+                            Sou <strong>autodidata por natureza</strong> e aprendo construindo. Prefiro testar, errar rápido e iterar a ficar só na teoria. Foi assim que passei da prática do salão para a prototipagem de interfaces, da planilha para o código, da ideia solta para o experimento com IA generativa.
+                        </p>
+                        <p>
+                            Hoje desenvolvo experiências, protótipos e conteúdos que conectam <strong>tecnologia, estética e utilidade real</strong> — sempre com foco em clareza, simplicidade e impacto.
+                        </p>
+
+                        <div class="about-traits">
+                            <h4>Como eu trabalho</h4>
+                            <ul>
+                                <li><strong>Aprendo fazendo</strong> — projetos reais antes de certificados.</li>
+                                <li><strong>Penso em produto</strong> — não só em código ou em estética isolada.</li>
+                                <li><strong>Conecto áreas</strong> — beleza, administração, design e tecnologia na mesma conversa.</li>
+                                <li><strong>Simplifico</strong> — clareza vence complexidade sempre que possível.</li>
+                            </ul>
+                        </div>
+
+                        <p class="skills-line">
+                            <strong>Administração</strong> · <strong>Cabeleireiro desde 2004</strong> · <strong>Full Stack com IA (2026)</strong> · <strong>UX & Produto</strong> · <strong>IA Generativa</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 — PROJETOS -->
+        <section id="projetos">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-label">03 — Projetos</span>
+                    <h2>Produtos e experimentos em construção</h2>
+                    <p>
+                        Projetos autorais que conectam mercado de beleza, tecnologia e inteligência artificial. Sem resultados inventados — apenas o que está em desenvolvimento e o que já é experimentação prática.
+                    </p>
+                </div>
+                <div class="project-filters reveal" role="group" aria-label="Filtrar projetos">
+                    <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+                    <button class="filter-chip" type="button" data-filter="beauty" aria-pressed="false">Beauty Tech</button>
+                    <button class="filter-chip" type="button" data-filter="ai" aria-pressed="false">IA & experimentos</button>
+                </div>
+                <div class="project-grid">
+
+                    <!-- HairOS -->
+                    <article class="project-card reveal" data-category="beauty">
+                        <figure class="project-media" aria-label="Prévia visual do projeto HairOS">
+                            <img src="assets/hairos-mockup.jpg" alt="Mockup fictício de uma interface móvel para o conceito HairOS" loading="lazy">
+                            <span class="demo-stamp">Conceito fictício</span>
+                        </figure>
+                        <div class="project-body">
+                            <span class="p-tag">Beauty Tech · Produto</span>
+                            <h3>HairOS</h3>
+                            <p>
+                                Ecossistema de conteúdo, inspiração, educação e experiências digitais para o mercado da beleza. Reúne visagismo, colorimetria e referências em uma plataforma pensada para profissionais e entusiastas.
+                            </p>
+                            <span class="p-status">Status: <strong>em desenvolvimento</strong></span>
+                            <button class="project-open" type="button" data-title="HairOS" data-tag="Beauty Tech · Produto" data-description="Ecossistema de conteúdo, inspiração e educação para o mercado da beleza. Este mockup é fictício; troque pela captura real quando tiver a interface pronta." data-image="assets/hairos-mockup.jpg" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                        </div>
+                    </article>
+
+                    <!-- Hello S. -->
+                    <article class="project-card reveal" data-category="beauty">
+                        <figure class="project-media" aria-label="Prévia visual do projeto Hello S.">
+                            <img src="assets/hellos-concept.jpg" alt="Imagem conceitual fictícia para uma vitrine de produtos de beleza Hello S." loading="lazy">
+                            <span class="demo-stamp">Conceito fictício</span>
+                        </figure>
+                        <div class="project-body">
+                            <span class="p-tag">Beauty Tech · E-commerce</span>
+                            <h3>Hello S.</h3>
+                            <p>
+                                Vitrine digital de produtos de beleza com foco em experiência limpa, rápida e orientada à conversão no mobile. Projeto independente de estudo e experimentação de UX em e-commerce.
+                            </p>
+                            <span class="p-status">Status: <strong>projeto experimental</strong></span>
+                            <button class="project-open" type="button" data-title="Hello S." data-tag="Beauty Tech · E-commerce" data-description="Conceito de vitrine digital de beleza com foco em uma experiência mobile simples. A imagem é ilustrativa e pode ser substituída por telas reais do protótipo." data-image="assets/hellos-concept.jpg" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                        </div>
+                    </article>
+
+                    <!-- Experimentais -->
+                    <article class="project-card reveal" data-category="ai">
+                        <figure class="project-media" aria-label="Prévia de projetos experimentais">
+                            <img src="assets/lab-visual.jpg" alt="Imagem artística fictícia de experimentação visual com cor e cabelo" loading="lazy">
+                            <span class="demo-stamp">Conceito fictício</span>
+                        </figure>
+                        <div class="project-body">
+                            <span class="p-tag">Front-End · IA · UX</span>
+                            <h3>Projetos experimentais</h3>
+                            <p>
+                                Interfaces, protótipos e experiências com IA generativa. Testes de layout, interação e geração de imagens e vídeos aplicados a conceitos de produto.
+                            </p>
+                            <span class="p-status">Status: <strong>experimentação contínua</strong></span>
+                            <button class="project-open" type="button" data-title="Projetos experimentais" data-tag="Front-End · IA · UX" data-description="Um espaço para mostrar protótipos, imagens, animações e vídeos criados durante os experimentos. Substitua este visual fictício por trabalhos autorais." data-image="assets/lab-visual.jpg" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 — LABORATÓRIO CRIATIVO -->
+        <section id="laboratorio">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-label">04 — Laboratório criativo</span>
+                    <h2>Onde testo ideias em público</h2>
+                    <p>
+                        Experimentação prática com IA generativa, criação visual e distribuição de conteúdo em diferentes plataformas.
+                    </p>
+                </div>
+                <div class="lab-feature reveal">
+                    <figure class="lab-gallery">
+                        <img id="lab-image" src="assets/lab-visual.jpg" alt="Experimento visual fictício com beleza, cor e inteligência artificial" loading="lazy">
+                        <button class="gallery-zoom" id="lab-zoom" type="button" aria-label="Ampliar imagem do laboratório">↗</button>
+                    </figure>
+                    <div class="lab-feature-copy">
+                        <span class="section-label">Galeria interativa · imagens fictícias</span>
+                        <h3 id="gallery-title">Ideias ganham forma quando são experimentadas.</h3>
+                        <p>Toque nas setas para navegar pelos conceitos visuais. Substitua as imagens de exemplo por trabalhos autorais ou stills dos seus vídeos.</p>
+                        <div class="gallery-controls">
+                            <button type="button" id="gallery-prev" aria-label="Imagem anterior">←</button>
+                            <span id="gallery-count" aria-live="polite">1 / 3</span>
+                            <button type="button" id="gallery-next" aria-label="Próxima imagem">→</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="lab-grid reveal">
+                    <div class="lab-cell">
+                        <h3>IA generativa</h3>
+                        <p>Exploração de ferramentas de geração de imagem e vídeo aplicadas a conceitos criativos.</p>
+                    </div>
+                    <div class="lab-cell">
+                        <h3>Imagens realistas</h3>
+                        <p>Criação de imagens com foco em estética, composição e coerência visual.</p>
+                    </div>
+                    <div class="lab-cell">
+                        <h3>Vídeo com IA</h3>
+                        <p>Geração, edição e pós-produção de vídeos curtos para conteúdo digital.</p>
+                    </div>
+                    <div class="lab-cell">
+                        <h3>Avatares e personagens</h3>
+                        <p>Construção de personas digitais e identidades visuais para narrativas.</p>
+                    </div>
+                    <div class="lab-cell">
+                        <h3>Storytelling visual</h3>
+                        <p>Sequências narrativas que combinam imagem, vídeo e texto.</p>
+                    </div>
+                    <div class="lab-cell">
+                        <h3>Conteúdo e distribuição</h3>
+                        <p>Testes de formato e alcance em TikTok, YouTube Shorts, Instagram, Pinterest e Kwai.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 — COMPETÊNCIAS -->
+        <section id="competencias">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-label">05 — Competências</span>
+                    <h2>O que eu sei fazer de verdade</h2>
+                    <p>
+                        Separei o que já uso na prática do que ainda está em estudo. Sem inflar stack — cada item reflete o estágio real de uso.
+                    </p>
+                </div>
+                <div class="skills-grid reveal">
+
+                    <div class="skill-cell">
+                        <h3>Desenvolvimento</h3>
+                        <div class="skill-group">
+                            <h5 class="in-use">Uso na prática</h5>
+                            <ul>
+                                <li>HTML semântico</li>
+                                <li>CSS moderno</li>
+                                <li>JavaScript</li>
+                                <li>Git & versionamento</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group study">
+                            <h5>Em estudo</h5>
+                            <ul>
+                                <li>Boas práticas avançadas de front-end</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-cell">
+                        <h3>Inteligência Artificial</h3>
+                        <div class="skill-group">
+                            <h5 class="in-use">Uso na prática</h5>
+                            <ul>
+                                <li>Ferramentas de IA generativa</li>
+                                <li>Criação visual com IA</li>
+                                <li>Geração de vídeo com IA</li>
+                                <li>Prompt design</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group study">
+                            <h5>Em estudo</h5>
+                            <ul>
+                                <li>Integração de IA em fluxos de produto</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-cell">
+                        <h3>UX & Produto</h3>
+                        <div class="skill-group">
+                            <h5 class="in-use">Uso na prática</h5>
+                            <ul>
+                                <li>Prototipagem</li>
+                                <li>Hierarquia visual e interfaces</li>
+                                <li>Organização de informação</li>
+                                <li>Visão de produto</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group study">
+                            <h5>Em estudo</h5>
+                            <ul>
+                                <li>Pesquisa com usuários</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-cell">
+                        <h3>Beauty Tech</h3>
+                        <div class="skill-group">
+                            <h5 class="in-use">Uso na prática</h5>
+                            <ul>
+                                <li>Visagismo</li>
+                                <li>Colorimetria</li>
+                                <li>Cortes e técnicas</li>
+                                <li>Tratamentos capilares</li>
+                                <li>Conhecimento do mercado profissional</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 — DIFERENCIAIS -->
+        <section id="diferenciais">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-label">06 — Diferenciais</span>
+                    <h2>O que me diferencia</h2>
+                    <p>
+                        Não é sobre saber mais ferramentas — é sobre conectar repertórios diferentes para transformar ideias em experiências que fazem sentido.
+                    </p>
+                </div>
+                <div class="diff-grid reveal">
+                    <div class="diff-card">
+                        <h3>Conectar áreas diferentes</h3>
+                        <p>Beleza, administração, design e tecnologia na mesma conversa — repertório que a maioria dos desenvolvedores não tem.</p>
+                    </div>
+                    <div class="diff-card">
+                        <h3>Transformar ideias em experiências</h3>
+                        <p>Do conceito ao protótipo, do protótipo ao experimento — com foco em utilidade real, não em demonstração técnica.</p>
+                    </div>
+                    <div class="diff-card">
+                        <h3>Repertório de mercado</h3>
+                        <p>Mais de duas décadas em contato com o mercado de beleza: sei o que profissionais e consumidores valorizam de verdade.</p>
+                    </div>
+                    <div class="diff-card">
+                        <h3>Visão de produto</h3>
+                        <p>Penso na experiência como um todo — interface, conteúdo, distribuição e uso — não apenas na camada visual.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 — TRAJETÓRIA -->
+        <section id="trajetoria">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-label">07 — Trajetória</span>
+                    <h2>Uma linha do tempo integrada</h2>
+                </div>
+                <figure class="timeline-visual reveal">
+                    <img src="assets/salao-trajetoria.jpg" alt="Imagem fictícia de um profissional trabalhando em um salão, representando a trajetória na beleza" loading="lazy">
+                    <figcaption>Imagem ilustrativa — troque por uma foto real do seu trabalho, se desejar.</figcaption>
+                </figure>
+                <div class="timeline reveal">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2004</span>
+                        <div class="timeline-content">
+                            <h3>Início na área de cabeleireiro</h3>
+                            <p>Primeiros passos profissionais no salão — visagismo, cortes e colorimetria na prática.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2014</span>
+                        <div class="timeline-content">
+                            <h3>Formação em Administração</h3>
+                            <p>Base em gestão, processos e visão de negócio que mais tarde se conectaria à tecnologia.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2024</span>
+                        <div class="timeline-content">
+                            <h3>Início da transição para tecnologia</h3>
+                            <p>Primeiros estudos em front-end, design de interfaces e experimentação com IA.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2026</span>
+                        <div class="timeline-content">
+                            <h3>Formação Full Stack com IA</h3>
+                            <p>Conclusão da formação Full Stack com Inteligência Artificial pela Infinity School.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2026 / 2027</span>
+                        <div class="timeline-content">
+                            <h3>Projetos digitais e HairOS</h3>
+                            <p>Desenvolvimento de produtos, experimentação com IA generativa e construção do ecossistema HairOS.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08 — CONTATO -->
+        <section id="contato">
+            <div class="container">
+                <span class="section-label">08 — Contato</span>
+                <div class="contact-grid">
+                    <div class="contact-left reveal">
+                        <h2>Vamos<br><em>conversar</em></h2>
+                        <p>
+                            Aberto a oportunidades, colaborações e conversas sobre produtos digitais, IA e Beauty Tech.
+                        </p>
+                        <div class="contact-links">
+                            <a href="mailto:contato@marciomaker.com">
+                                <span>E-mail — contato@marciomaker.com</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </a>
+                            <!-- CONFIRMAR URL REAL DO LINKEDIN ANTES DE PUBLICAR -->
+                            <a href="https://www.linkedin.com/in/marciomaker" target="_blank" rel="noopener noreferrer">
+                                <span>LinkedIn — /in/marciomaker</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </a>
+                            <a href="https://github.com/marciomaker" target="_blank" rel="noopener noreferrer">
+                                <span>GitHub — /marciomaker</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </a>
+                            <a href="https://www.instagram.com/marciomaker" target="_blank" rel="noopener noreferrer">
+                                <span>Instagram — @marciomaker</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                    <form class="contact-form reveal"
+                          action="mailto:contato@marciomaker.com"
+                          method="post"
+                          enctype="text/plain">
+                        <div class="field">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="message" placeholder="Conte um pouco sobre o que você tem em mente..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Abrir e-mail</button>
+                        <p class="form-note">
+                            Este formulário abre seu cliente de e-mail com a mensagem pronta — não há envio automático. Você também pode escrever diretamente para <strong>contato@marciomaker.com</strong>.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+        <button class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
+        <div class="dialog-layout">
+            <div class="dialog-media">
+                <img id="dialog-poster" src="" alt="">
+                <video id="dialog-video" controls playsinline preload="none" hidden></video>
+            </div>
+            <div class="dialog-copy">
+                <span class="p-tag" id="dialog-tag"></span>
+                <h2 id="dialog-title"></h2>
+                <p id="dialog-description"></p>
+                <p class="video-note" id="video-note" aria-live="polite">
+                    Este espaço está pronto para um vídeo. Quando tiver o arquivo, coloque-o na pasta <code>videos</code> e preencha <code>data-video="videos/seu-video.mp4"</code> no botão deste projeto.
+                </p>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="footer-name">Márcio Maker</span>
+            <span class="footer-tagline">Execução prática · Simplicidade · Impacto</span>
+            <span class="footer-copy">© 2027</span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const links = document.querySelector('.nav-links');
+            if (toggle && links) {
+                toggle.addEventListener('click', function () {
+                    const open = toggle.getAttribute('aria-expanded') === 'true';
+                    toggle.setAttribute('aria-expanded', String(!open));
+                    toggle.setAttribute('aria-label', open ? 'Abrir menu' : 'Fechar menu');
+                    links.classList.toggle('is-open', !open);
+                });
+                links.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        links.classList.remove('is-open');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Abrir menu');
+                    });
+                });
+            }
+            // Tema claro/escuro persistido no navegador.
+            const themeButton = document.getElementById('theme-toggle');
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            function applyTheme(theme, save) {
+                const dark = theme === 'dark';
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+                themeButton.setAttribute('aria-pressed', String(dark));
+                themeButton.setAttribute('aria-label', dark ? 'Ativar modo claro' : 'Ativar modo escuro');
+                themeButton.title = dark ? 'Ativar modo claro' : 'Ativar modo escuro';
+                themeMeta.setAttribute('content', dark ? '#171614' : '#FAF7F2');
+                if (save) { try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch (e) {} }
+            }
+            applyTheme(document.documentElement.dataset.theme || 'light', false);
+            themeButton.addEventListener('click', function () {
+                applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+            });
+
+            // Progresso de leitura da página.
+            const progress = document.querySelector('.scroll-progress span');
+            function updateProgress() {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                const value = max > 0 ? (window.scrollY / max) * 100 : 0;
+                progress.style.width = value + '%';
+            }
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+
+            // Filtros de projetos por categoria.
+            const filterButtons = document.querySelectorAll('.filter-chip');
+            const projectCards = document.querySelectorAll('.project-card');
+            filterButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(function (item) {
+                        const active = item === button;
+                        item.classList.toggle('is-active', active);
+                        item.setAttribute('aria-pressed', String(active));
+                    });
+                    const filter = button.dataset.filter;
+                    projectCards.forEach(function (card) {
+                        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+                    });
+                });
+            });
+
+            // Modal de projeto: imagem agora; vídeo opcional quando o arquivo existir.
+            const dialog = document.getElementById('project-dialog');
+            const poster = document.getElementById('dialog-poster');
+            const video = document.getElementById('dialog-video');
+            const note = document.getElementById('video-note');
+            const dialogTitle = document.getElementById('dialog-title');
+            const dialogTag = document.getElementById('dialog-tag');
+            const dialogDescription = document.getElementById('dialog-description');
+            function openDetails(data) {
+                dialogTitle.textContent = data.title;
+                dialogTag.textContent = data.tag || 'Galeria visual';
+                dialogDescription.textContent = data.description || '';
+                poster.src = data.image;
+                poster.alt = data.title + ' — imagem conceitual';
+                poster.hidden = false;
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+                video.hidden = true;
+                if (data.video) {
+                    video.src = data.video;
+                    video.poster = data.image;
+                    video.hidden = false;
+                    poster.hidden = true;
+                    note.hidden = true;
+                    video.load();
+                } else {
+                    note.hidden = false;
+                    note.innerHTML = 'Espaço para vídeo pronto. Adicione seu arquivo à pasta <code>videos</code> e preencha <code>data-video="videos/seu-video.mp4"</code> no botão deste projeto.';
+                }
+                dialog.showModal();
+            }
+            document.querySelectorAll('.project-open').forEach(function (button) {
+                button.addEventListener('click', function () { openDetails(button.dataset); });
+            });
+            document.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+            dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+            dialog.addEventListener('close', function () { video.pause(); });
+
+            // Galeria com setas (toque ou teclado) e visualização ampliada.
+            const slides = [
+                { image: 'assets/lab-visual.jpg', title: 'Estudos de cor e imagem', alt: 'Imagem fictícia de experimentação visual com cabelo e cor' },
+                { image: 'assets/hairos-mockup.jpg', title: 'Conceitos de produto digital', alt: 'Mockup fictício de interface mobile para Beauty Tech' },
+                { image: 'assets/hellos-concept.jpg', title: 'Direção visual para e-commerce', alt: 'Imagem conceitual fictícia para loja de produtos de beleza' }
+            ];
+            let slideIndex = 0;
+            const labImage = document.getElementById('lab-image');
+            const galleryTitle = document.getElementById('gallery-title');
+            const galleryCount = document.getElementById('gallery-count');
+            function showSlide(index) {
+                slideIndex = (index + slides.length) % slides.length;
+                labImage.style.opacity = '0.35';
+                window.setTimeout(function () {
+                    labImage.src = slides[slideIndex].image;
+                    labImage.alt = slides[slideIndex].alt;
+                    galleryTitle.textContent = slides[slideIndex].title;
+                    galleryCount.textContent = (slideIndex + 1) + ' / ' + slides.length;
+                    labImage.style.opacity = '1';
+                }, 100);
+            }
+            document.getElementById('gallery-prev').addEventListener('click', function () { showSlide(slideIndex - 1); });
+            document.getElementById('gallery-next').addEventListener('click', function () { showSlide(slideIndex + 1); });
+            document.getElementById('lab-zoom').addEventListener('click', function () {
+                openDetails({ title: slides[slideIndex].title, tag: 'Galeria visual · imagem fictícia', image: slides[slideIndex].image, description: 'Visual demonstrativo. Troque este arquivo pela sua imagem ou por uma capa de vídeo.' });
+            });
+
+            const items = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(function (el) { el.classList.add('is-visible'); });
+                return;
+            }
+            const io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            items.forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+</body>
+</html>
