@@ -329,22 +329,6 @@
             position: relative;
         }
         .project-media img { width: 100%; height: 100%; object-fit: cover; }
-        .project-media .placeholder {
-            font-family: var(--mono);
-            font-size: 0.66rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-            text-align: center;
-            padding: 0 16px;
-            line-height: 1.6;
-        }
-        .project-media .placeholder strong {
-            display: block;
-            color: var(--gold);
-            font-weight: 500;
-            margin-bottom: 4px;
-        }
         .project-body {
             padding: 26px 28px 28px;
             display: flex;
@@ -372,6 +356,78 @@
             border-top: 1px solid var(--line);
         }
         .project-body .p-status strong { color: var(--ink); font-weight: 500; }
+
+        /* CARROSSEL DE PROJETOS (mobile) */
+        .carousel {
+            position: relative;
+        }
+        .carousel-track {
+            display: grid;
+            gap: 28px;
+        }
+        .carousel-dots {
+            display: none;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .carousel-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .carousel-dot.is-active {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+        .carousel-arrows {
+            display: none;
+            justify-content: space-between;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .carousel-arrow {
+            pointer-events: auto;
+            align-self: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            background: rgba(250,247,242,.92);
+            color: var(--ink);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            margin: 0 8px;
+            box-shadow: 0 6px 18px rgba(14,14,16,.12);
+        }
+        .carousel-arrow:disabled { opacity: .35; cursor: not-allowed; }
+
+        @media (max-width: 700px) {
+            .project-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                gap: 16px;
+                padding-bottom: 8px;
+                scrollbar-width: none;
+            }
+            .project-grid::-webkit-scrollbar { display: none; }
+            .project-card {
+                flex: 0 0 86%;
+                scroll-snap-align: center;
+            }
+            .carousel-dots { display: flex; }
+            .carousel-arrows { display: flex; }
+        }
 
         /* LABORATÓRIO */
         .lab-grid {
@@ -445,10 +501,7 @@
             transition: border-color .3s var(--ease);
         }
         .diff-card:hover { border-color: var(--gold); }
-        .diff-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
+        .diff-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
         .diff-card p { font-size: 0.94rem; color: var(--ink-soft); }
 
         /* TRAJETÓRIA */
@@ -575,7 +628,7 @@
         @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 
 
-        /* DEMONSTRAÇÃO MOBILE-FIRST — imagens fictícias e navegação compacta */
+        /* DEMONSTRAÇÃO MOBILE-FIRST */
         .nav .container { position: relative; }
         .nav-toggle { display: none; border: 1px solid var(--line-strong); background: transparent; border-radius: 8px; width: 42px; height: 42px; padding: 10px; cursor: pointer; }
         .nav-toggle span { display: block; height: 1px; background: var(--ink); margin: 5px 0; transition: transform .2s ease; }
@@ -623,7 +676,6 @@
             .hero-actions .btn { justify-content: center; }
             .hero-layout { gap: 24px; }
             .hero-visual img { aspect-ratio: 4 / 3; }
-            .project-grid { grid-template-columns: 1fr; gap: 18px; }
             .project-body { padding: 20px 20px 22px; }
             .lab-feature { grid-template-columns: 1fr; }
             .lab-feature > img { min-height: 0; aspect-ratio: 4 / 3; }
@@ -640,7 +692,7 @@
         .project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -18px 0 28px; }
         .filter-chip { padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink-soft); font: 500 .72rem var(--body); cursor: pointer; transition: .2s ease; }
         .filter-chip:hover, .filter-chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-        .filter-chip:focus-visible, .project-open:focus-visible, .gallery-controls button:focus-visible, .gallery-zoom:focus-visible, .dialog-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        .filter-chip:focus-visible, .project-open:focus-visible, .gallery-controls button:focus-visible, .gallery-zoom:focus-visible, .dialog-close:focus-visible, .carousel-dot:focus-visible, .carousel-arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
         .project-card[hidden] { display: none !important; }
         .project-open { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 13px 0 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 .72rem var(--mono); text-align: left; cursor: pointer; }
         .project-open span { color: var(--gold); transition: transform .2s ease; }
@@ -709,6 +761,7 @@
         .nav-links { margin-left: 18px; }
         :root[data-theme="dark"] .nav-links { background: rgba(23, 22, 20, .98); box-shadow: 0 12px 20px rgba(0, 0, 0, .26); }
         :root[data-theme="dark"] .dialog-close { background: rgba(33, 31, 27, .96); }
+        :root[data-theme="dark"] .carousel-arrow { background: rgba(33,31,27,.94); }
         :root[data-theme="dark"] input::placeholder,
         :root[data-theme="dark"] textarea::placeholder { color: #958B7E; }
         @media (max-width: 860px) {
@@ -773,7 +826,7 @@
                     </div>
                 </div>
                 <figure class="hero-visual reveal">
-                    <img src="assets/hero-retrato-ficticio.jpg" alt="Retrato fictício de demonstração: profissional criativo em um estúdio de beleza e tecnologia" fetchpriority="high">
+                    <img src="assets/hero-retrato-ficticio.webp" alt="Retrato fictício de demonstração: profissional criativo em um estúdio de beleza e tecnologia" fetchpriority="high">
                     <figcaption><span>Imagem fictícia para demonstração</span><strong>Substitua pelo seu retrato</strong></figcaption>
                 </figure>
                 </div>
@@ -841,59 +894,64 @@
                     <button class="filter-chip" type="button" data-filter="beauty" aria-pressed="false">Beauty Tech</button>
                     <button class="filter-chip" type="button" data-filter="ai" aria-pressed="false">IA & experimentos</button>
                 </div>
-                <div class="project-grid">
+                <div class="carousel" id="projetos-carousel">
+                    <div class="project-grid" id="projetos-track" tabindex="0" aria-label="Carrossel de projetos">
+                        <!-- HairOS (preservado integralmente) -->
+                        <article class="project-card reveal" data-category="beauty">
+                            <figure class="project-media" aria-label="Prévia visual do projeto HairOS">
+                                <img src="assets/hairos-mockup.webp" alt="Mockup fictício de uma interface móvel para o conceito HairOS" loading="lazy">
+                                <span class="demo-stamp">Conceito fictício</span>
+                            </figure>
+                            <div class="project-body">
+                                <span class="p-tag">Beauty Tech · Produto</span>
+                                <h3>HairOS</h3>
+                                <p>
+                                    Ecossistema de conteúdo, inspiração, educação e experiências digitais para o mercado da beleza. Reúne visagismo, colorimetria e referências em uma plataforma pensada para profissionais e entusiastas.
+                                </p>
+                                <span class="p-status">Status: <strong>em desenvolvimento</strong></span>
+                                <button class="project-open" type="button" data-title="HairOS" data-tag="Beauty Tech · Produto" data-description="Ecossistema de conteúdo, inspiração e educação para o mercado da beleza. Este mockup é fictício; troque pela captura real quando tiver a interface pronta." data-image="assets/hairos-mockup.webp" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                            </div>
+                        </article>
 
-                    <!-- HairOS -->
-                    <article class="project-card reveal" data-category="beauty">
-                        <figure class="project-media" aria-label="Prévia visual do projeto HairOS">
-                            <img src="assets/hairos-mockup.jpg" alt="Mockup fictício de uma interface móvel para o conceito HairOS" loading="lazy">
-                            <span class="demo-stamp">Conceito fictício</span>
-                        </figure>
-                        <div class="project-body">
-                            <span class="p-tag">Beauty Tech · Produto</span>
-                            <h3>HairOS</h3>
-                            <p>
-                                Ecossistema de conteúdo, inspiração, educação e experiências digitais para o mercado da beleza. Reúne visagismo, colorimetria e referências em uma plataforma pensada para profissionais e entusiastas.
-                            </p>
-                            <span class="p-status">Status: <strong>em desenvolvimento</strong></span>
-                            <button class="project-open" type="button" data-title="HairOS" data-tag="Beauty Tech · Produto" data-description="Ecossistema de conteúdo, inspiração e educação para o mercado da beleza. Este mockup é fictício; troque pela captura real quando tiver a interface pronta." data-image="assets/hairos-mockup.jpg" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
-                        </div>
-                    </article>
+                        <!-- IA Generativa & Criação Visual -->
+                        <article class="project-card reveal" data-category="ai">
+                            <figure class="project-media" aria-label="Prévia visual do projeto IA Generativa e Criação Visual">
+                                <img src="assets/ia-criacao-visual.webp" alt="Composição conceitual abstrata representando criação visual com inteligência artificial, com formas, cor e luz" loading="lazy">
+                                <span class="demo-stamp">Conceito ilustrativo</span>
+                            </figure>
+                            <div class="project-body">
+                                <span class="p-tag">IA · Conteúdo · Storytelling</span>
+                                <h3>IA Generativa &amp; Criação Visual</h3>
+                                <p>
+                                    Exploração prática de inteligência artificial generativa aplicada à criação de imagens, vídeos, personagens, avatares e narrativas visuais. Experimentos que conectam criatividade, tecnologia e comunicação digital.
+                                </p>
+                                <span class="p-status">Status: <strong>laboratório criativo contínuo</strong></span>
+                                <button class="project-open" type="button" data-title="IA Generativa &amp; Criação Visual" data-tag="IA · Conteúdo · Storytelling" data-description="Exploração prática de inteligência artificial generativa aplicada à criação de imagens, vídeos, personagens, avatares e narrativas visuais. Um laboratório criativo em evolução — as imagens exibidas são conceituais e ilustrativas." data-image="assets/ia-criacao-visual.webp" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                            </div>
+                        </article>
 
-                    <!-- Hello S. -->
-                    <article class="project-card reveal" data-category="beauty">
-                        <figure class="project-media" aria-label="Prévia visual do projeto Hello S.">
-                            <img src="assets/hellos-concept.jpg" alt="Imagem conceitual fictícia para uma vitrine de produtos de beleza Hello S." loading="lazy">
-                            <span class="demo-stamp">Conceito fictício</span>
-                        </figure>
-                        <div class="project-body">
-                            <span class="p-tag">Beauty Tech · E-commerce</span>
-                            <h3>Hello S.</h3>
-                            <p>
-                                Vitrine digital de produtos de beleza com foco em experiência limpa, rápida e orientada à conversão no mobile. Projeto independente de estudo e experimentação de UX em e-commerce.
-                            </p>
-                            <span class="p-status">Status: <strong>projeto experimental</strong></span>
-                            <button class="project-open" type="button" data-title="Hello S." data-tag="Beauty Tech · E-commerce" data-description="Conceito de vitrine digital de beleza com foco em uma experiência mobile simples. A imagem é ilustrativa e pode ser substituída por telas reais do protótipo." data-image="assets/hellos-concept.jpg" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
-                        </div>
-                    </article>
-
-                    <!-- Experimentais -->
-                    <article class="project-card reveal" data-category="ai">
-                        <figure class="project-media" aria-label="Prévia de projetos experimentais">
-                            <img src="assets/lab-visual.jpg" alt="Imagem artística fictícia de experimentação visual com cor e cabelo" loading="lazy">
-                            <span class="demo-stamp">Conceito fictício</span>
-                        </figure>
-                        <div class="project-body">
-                            <span class="p-tag">Front-End · IA · UX</span>
-                            <h3>Projetos experimentais</h3>
-                            <p>
-                                Interfaces, protótipos e experiências com IA generativa. Testes de layout, interação e geração de imagens e vídeos aplicados a conceitos de produto.
-                            </p>
-                            <span class="p-status">Status: <strong>experimentação contínua</strong></span>
-                            <button class="project-open" type="button" data-title="Projetos experimentais" data-tag="Front-End · IA · UX" data-description="Um espaço para mostrar protótipos, imagens, animações e vídeos criados durante os experimentos. Substitua este visual fictício por trabalhos autorais." data-image="assets/lab-visual.jpg" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
-                        </div>
-                    </article>
-
+                        <!-- Desenvolvimento de Interfaces -->
+                        <article class="project-card reveal" data-category="ai">
+                            <figure class="project-media" aria-label="Prévia visual do projeto Desenvolvimento de Interfaces">
+                                <img src="assets/dev-interfaces.webp" alt="Composição conceitual de uma interface digital moderna com telas, componentes e elementos de design de produto" loading="lazy">
+                                <span class="demo-stamp">Conceito ilustrativo</span>
+                            </figure>
+                            <div class="project-body">
+                                <span class="p-tag">Front-End · UX · Produto Digital</span>
+                                <h3>Desenvolvimento de Interfaces</h3>
+                                <p>
+                                    Desenvolvimento de interfaces e protótipos digitais com foco em experiência do usuário, organização visual, responsividade e funcionalidade. Um espaço para transformar ideias em experiências digitais.
+                                </p>
+                                <span class="p-status">Status: <strong>projetos e protótipos em evolução</strong></span>
+                                <button class="project-open" type="button" data-title="Desenvolvimento de Interfaces" data-tag="Front-End · UX · Produto Digital" data-description="Desenvolvimento de interfaces e protótipos digitais com foco em experiência do usuário, organização visual, responsividade e funcionalidade. Projetos e protótipos em evolução — imagem conceitual ilustrativa." data-image="assets/dev-interfaces.webp" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="carousel-arrows" aria-hidden="true">
+                        <button class="carousel-arrow" type="button" id="projetos-prev" aria-label="Projeto anterior">←</button>
+                        <button class="carousel-arrow" type="button" id="projetos-next" aria-label="Próximo projeto">→</button>
+                    </div>
+                    <div class="carousel-dots" id="projetos-dots" role="tablist" aria-label="Navegação do carrossel de projetos"></div>
                 </div>
             </div>
         </section>
@@ -910,7 +968,7 @@
                 </div>
                 <div class="lab-feature reveal">
                     <figure class="lab-gallery">
-                        <img id="lab-image" src="assets/lab-visual.jpg" alt="Experimento visual fictício com beleza, cor e inteligência artificial" loading="lazy">
+                        <img id="lab-image" src="assets/lab-visual.webp" alt="Experimento visual fictício com beleza, cor e inteligência artificial" loading="lazy">
                         <button class="gallery-zoom" id="lab-zoom" type="button" aria-label="Ampliar imagem do laboratório">↗</button>
                     </figure>
                     <div class="lab-feature-copy">
@@ -1079,7 +1137,7 @@
                     <h2>Uma linha do tempo integrada</h2>
                 </div>
                 <figure class="timeline-visual reveal">
-                    <img src="assets/salao-trajetoria.jpg" alt="Imagem fictícia de um profissional trabalhando em um salão, representando a trajetória na beleza" loading="lazy">
+                    <img src="assets/salao-trajetoria.webp" alt="Imagem fictícia de um profissional trabalhando em um salão, representando a trajetória na beleza" loading="lazy">
                     <figcaption>Imagem ilustrativa — troque por uma foto real do seu trabalho, se desejar.</figcaption>
                 </figure>
                 <div class="timeline reveal">
@@ -1265,8 +1323,91 @@
                     projectCards.forEach(function (card) {
                         card.hidden = filter !== 'all' && card.dataset.category !== filter;
                     });
+                    // Ao filtrar, reposiciona o carrossel no início.
+                    const track = document.getElementById('projetos-track');
+                    if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
+                    syncCarouselDots();
                 });
             });
+
+            // ---------- Carrossel de Projetos (mobile) ----------
+            const track = document.getElementById('projetos-track');
+            const dotsWrap = document.getElementById('projetos-dots');
+            const prevBtn = document.getElementById('projetos-prev');
+            const nextBtn = document.getElementById('projetos-next');
+
+            function getVisibleCards() {
+                return Array.prototype.filter.call(projectCards, function (c) { return !c.hidden; });
+            }
+            function buildDots() {
+                if (!dotsWrap) return;
+                dotsWrap.innerHTML = '';
+                getVisibleCards().forEach(function (_, i) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'carousel-dot' + (i === 0 ? ' is-active' : '');
+                    dot.setAttribute('aria-label', 'Ir para o projeto ' + (i + 1));
+                    dot.setAttribute('role', 'tab');
+                    dot.addEventListener('click', function () {
+                        const cards = getVisibleCards();
+                        const card = cards[i];
+                        if (card && track) track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+                    });
+                    dotsWrap.appendChild(dot);
+                });
+                syncCarouselDots();
+            }
+            function syncCarouselDots() {
+                if (!track || !dotsWrap) return;
+                const cards = getVisibleCards();
+                const center = track.scrollLeft + track.clientWidth / 2;
+                let closest = 0;
+                let minDist = Infinity;
+                cards.forEach(function (card, i) {
+                    const cardCenter = card.offsetLeft - track.offsetLeft + card.offsetWidth / 2;
+                    const dist = Math.abs(cardCenter - center);
+                    if (dist < minDist) { minDist = dist; closest = i; }
+                });
+                dotsWrap.querySelectorAll('.carousel-dot').forEach(function (dot, i) {
+                    dot.classList.toggle('is-active', i === closest);
+                });
+                if (prevBtn) prevBtn.disabled = closest === 0;
+                if (nextBtn) nextBtn.disabled = closest === cards.length - 1;
+            }
+            function goToCard(direction) {
+                if (!track) return;
+                const cards = getVisibleCards();
+                const center = track.scrollLeft + track.clientWidth / 2;
+                let current = 0;
+                let minDist = Infinity;
+                cards.forEach(function (card, i) {
+                    const cardCenter = card.offsetLeft - track.offsetLeft + card.offsetWidth / 2;
+                    const dist = Math.abs(cardCenter - center);
+                    if (dist < minDist) { minDist = dist; current = i; }
+                });
+                const target = Math.min(Math.max(current + direction, 0), cards.length - 1);
+                const card = cards[target];
+                if (card) track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+            }
+            if (prevBtn) prevBtn.addEventListener('click', function () { goToCard(-1); });
+            if (nextBtn) nextBtn.addEventListener('click', function () { goToCard(1); });
+            if (track) {
+                track.addEventListener('scroll', function () { window.requestAnimationFrame(syncCarouselDots); }, { passive: true });
+                // Swipe básico (arrastar) para desktop e fallback.
+                let startX = 0, startScroll = 0, dragging = false;
+                track.addEventListener('pointerdown', function (e) {
+                    if (e.pointerType === 'mouse') return;
+                    dragging = true; startX = e.clientX; startScroll = track.scrollLeft;
+                });
+                track.addEventListener('pointermove', function (e) {
+                    if (!dragging) return;
+                    track.scrollLeft = startScroll - (e.clientX - startX);
+                });
+                track.addEventListener('pointerup', function () { dragging = false; });
+                track.addEventListener('pointercancel', function () { dragging = false; });
+            }
+            buildDots();
+            window.addEventListener('resize', syncCarouselDots);
 
             // Modal de projeto: imagem agora; vídeo opcional quando o arquivo existir.
             const dialog = document.getElementById('project-dialog');
@@ -1309,9 +1450,9 @@
 
             // Galeria com setas (toque ou teclado) e visualização ampliada.
             const slides = [
-                { image: 'assets/lab-visual.jpg', title: 'Estudos de cor e imagem', alt: 'Imagem fictícia de experimentação visual com cabelo e cor' },
-                { image: 'assets/hairos-mockup.jpg', title: 'Conceitos de produto digital', alt: 'Mockup fictício de interface mobile para Beauty Tech' },
-                { image: 'assets/hellos-concept.jpg', title: 'Direção visual para e-commerce', alt: 'Imagem conceitual fictícia para loja de produtos de beleza' }
+                { image: 'assets/lab-visual.webp', title: 'Estudos de cor e imagem', alt: 'Imagem fictícia de experimentação visual com cabelo e cor' },
+                { image: 'assets/hairos-mockup.webp', title: 'Conceitos de produto digital', alt: 'Mockup fictício de interface mobile para Beauty Tech' },
+                { image: 'assets/ia-criacao-visual.webp', title: 'Direção visual com IA', alt: 'Composição conceitual de criação visual com inteligência artificial' }
             ];
             let slideIndex = 0;
             const labImage = document.getElementById('lab-image');
@@ -1333,6 +1474,17 @@
             document.getElementById('lab-zoom').addEventListener('click', function () {
                 openDetails({ title: slides[slideIndex].title, tag: 'Galeria visual · imagem fictícia', image: slides[slideIndex].image, description: 'Visual demonstrativo. Troque este arquivo pela sua imagem ou por uma capa de vídeo.' });
             });
+
+            // Swipe na galeria do laboratório (mobile)
+            const labFigure = document.querySelector('.lab-gallery');
+            if (labFigure) {
+                let lx = 0;
+                labFigure.addEventListener('pointerdown', function (e) { lx = e.clientX; });
+                labFigure.addEventListener('pointerup', function (e) {
+                    const dx = e.clientX - lx;
+                    if (Math.abs(dx) > 40) showSlide(slideIndex + (dx < 0 ? 1 : -1));
+                });
+            }
 
             const items = document.querySelectorAll('.reveal');
             if (!('IntersectionObserver' in window)) {
