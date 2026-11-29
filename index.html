@@ -30,7 +30,7 @@
     </script>
     <style>
         /* ============================================================
-           TOKENS — paleta editorial premium (inalterada)
+           TOKENS — paleta editorial premium
            ============================================================ */
         :root {
             --paper: #FAF7F2;
@@ -65,17 +65,37 @@
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; font-size: 18px; background: var(--paper); }
+        
+        /* NOVO FUNDO: Textura de Papel (Noise SVG) + Glow Dourado */
         body {
             font-family: var(--body);
-            background: var(--paper);
+            background-color: var(--paper);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
             color: var(--ink);
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
+            position: relative;
         }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 80vh;
+            background: radial-gradient(ellipse at 50% 0%, rgba(184, 149, 106, 0.12), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        :root[data-theme="dark"] body {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        :root[data-theme="dark"] body::before {
+            background: radial-gradient(ellipse at 50% 0%, rgba(211, 174, 120, 0.08), transparent 70%);
+        }
+
         a { color: inherit; text-decoration: none; }
         a:hover { text-decoration: underline; text-underline-offset: 3px; }
-        img, svg { display: block; max-width: 100%; }
+        img, svg, video { display: block; max-width: 100%; }
         :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -123,11 +143,12 @@
             inset: 0 0 auto 0;
             height: var(--nav-h);
             z-index: 100;
-            background: rgba(250, 247, 242, 0.88);
+            background: rgba(250, 247, 242, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--line);
         }
+        :root[data-theme="dark"] .nav { background: rgba(23, 22, 20, 0.85); }
         .nav .container {
             height: 100%;
             display: flex;
@@ -328,7 +349,18 @@
             overflow: hidden;
             position: relative;
         }
-        .project-media img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .project-media img,
+        .project-media video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+            transition: transform .5s var(--ease); 
+        }
+        .project-card:hover .project-media img,
+        .project-card:hover .project-media video { transform: scale(1.035); }
+
         .project-body {
             padding: 26px 28px 28px;
             display: flex;
@@ -358,73 +390,19 @@
         .project-body .p-status strong { color: var(--ink); font-weight: 500; }
 
         /* CARROSSEL DE PROJETOS (mobile) */
-        .carousel {
-            position: relative;
-        }
-        .carousel-track {
-            display: grid;
-            gap: 28px;
-        }
-        .carousel-dots {
-            display: none;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 20px;
-        }
-        .carousel-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            border: 1px solid var(--line-strong);
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-            transition: background .2s ease, border-color .2s ease;
-        }
-        .carousel-dot.is-active {
-            background: var(--gold);
-            border-color: var(--gold);
-        }
-        .carousel-arrows {
-            display: none;
-            justify-content: space-between;
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-        .carousel-arrow {
-            pointer-events: auto;
-            align-self: center;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid var(--line-strong);
-            background: rgba(250,247,242,.92);
-            color: var(--ink);
-            font-size: 1.2rem;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            margin: 0 8px;
-            box-shadow: 0 6px 18px rgba(14,14,16,.12);
-        }
+        .carousel { position: relative; }
+        .carousel-track { display: grid; gap: 28px; }
+        .carousel-dots { display: none; justify-content: center; gap: 8px; margin-top: 20px; }
+        .carousel-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; padding: 0; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+        .carousel-dot.is-active { background: var(--gold); border-color: var(--gold); }
+        .carousel-arrows { display: none; justify-content: space-between; position: absolute; inset: 0; pointer-events: none; }
+        .carousel-arrow { pointer-events: auto; align-self: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(250,247,242,.92); color: var(--ink); font-size: 1.2rem; cursor: pointer; display: grid; place-items: center; margin: 0 8px; box-shadow: 0 6px 18px rgba(14,14,16,.12); }
         .carousel-arrow:disabled { opacity: .35; cursor: not-allowed; }
 
         @media (max-width: 700px) {
-            .project-grid {
-                display: flex;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                -webkit-overflow-scrolling: touch;
-                gap: 16px;
-                padding-bottom: 8px;
-                scrollbar-width: none;
-            }
+            .project-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 16px; padding-bottom: 8px; scrollbar-width: none; }
             .project-grid::-webkit-scrollbar { display: none; }
-            .project-card {
-                flex: 0 0 86%;
-                scroll-snap-align: center;
-            }
+            .project-card { flex: 0 0 86%; scroll-snap-align: center; }
             .carousel-dots { display: flex; }
             .carousel-arrows { display: flex; }
         }
@@ -459,174 +437,61 @@
             overflow: hidden;
         }
         .skill-cell { background: var(--paper); padding: 30px 28px; }
-        .skill-cell h3 {
-            font-size: 1.2rem;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--line);
-        }
+        .skill-cell h3 { font-size: 1.2rem; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
         .skill-group { margin-bottom: 16px; }
         .skill-group:last-child { margin-bottom: 0; }
-        .skill-group h5 {
-            font-family: var(--mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-            font-weight: 400;
-            margin-bottom: 6px;
-        }
+        .skill-group h5 { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); font-weight: 400; margin-bottom: 6px; }
         .skill-group h5.in-use { color: var(--gold); }
         .skill-group ul { list-style: none; }
-        .skill-group li {
-            font-family: var(--mono);
-            font-size: 0.76rem;
-            color: var(--ink-soft);
-            padding: 3px 0;
-            line-height: 1.5;
-        }
+        .skill-group li { font-family: var(--mono); font-size: 0.76rem; color: var(--ink-soft); padding: 3px 0; line-height: 1.5; }
         .skill-group.study li { color: var(--ink-mute); }
 
         /* DIFERENCIAIS */
-        .diff-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .diff-card {
-            border: 1px solid var(--line-strong);
-            border-radius: var(--radius-md);
-            padding: 28px 26px;
-            background: var(--paper);
-            transition: border-color .3s var(--ease);
-        }
+        .diff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .diff-card { border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 28px 26px; background: var(--paper); transition: border-color .3s var(--ease); }
         .diff-card:hover { border-color: var(--gold); }
         .diff-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
         .diff-card p { font-size: 0.94rem; color: var(--ink-soft); }
 
         /* TRAJETÓRIA */
         .timeline { margin-top: 8px; }
-        .timeline-item {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 32px;
-            padding: 24px 0;
-            border-bottom: 1px solid var(--line);
-        }
+        .timeline-item { display: grid; grid-template-columns: 150px 1fr; gap: 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
         .timeline-item:last-child { border-bottom: none; }
-        @media (max-width: 640px) {
-            .timeline-item { grid-template-columns: 1fr; gap: 6px; }
-        }
-        .timeline-year {
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            color: var(--gold);
-            padding-top: 3px;
-        }
+        @media (max-width: 640px) { .timeline-item { grid-template-columns: 1fr; gap: 6px; } }
+        .timeline-year { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--gold); padding-top: 3px; }
         .timeline-content h3 { font-size: 1.2rem; margin-bottom: 4px; }
         .timeline-content p { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.65; }
 
         /* CONTATO */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: clamp(32px, 5vw, 72px);
-            align-items: start;
-        }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
         @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
         .contact-left h2 { margin-bottom: 18px; }
         .contact-left p { font-size: var(--fs-body); max-width: 360px; margin-bottom: 28px; }
         .contact-links { display: flex; flex-direction: column; }
-        .contact-links a {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--line);
-            font-size: 0.95rem;
-            color: var(--ink-soft);
-            transition: color .3s var(--ease), padding-left .3s var(--ease);
-        }
-        .contact-links a:hover {
-            color: var(--ink);
-            padding-left: 8px;
-            text-decoration: none;
-            border-color: var(--gold);
-        }
+        .contact-links a { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; color: var(--ink-soft); transition: color .3s var(--ease), padding-left .3s var(--ease); }
+        .contact-links a:hover { color: var(--ink); padding-left: 8px; text-decoration: none; border-color: var(--gold); }
         .contact-links a .arrow { color: var(--gold); transition: transform .3s var(--ease); }
         .contact-links a:hover .arrow { transform: translate(4px, -4px); }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            border: 1px solid var(--line-strong);
-            border-radius: var(--radius-md);
-            padding: 32px;
-            background: var(--paper-alt);
-        }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 32px; background: var(--paper-alt); }
         .contact-form .field { display: flex; flex-direction: column; gap: 6px; }
-        .contact-form label {
-            font-family: var(--mono);
-            font-size: 0.66rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-        }
-        .contact-form input,
-        .contact-form textarea {
-            font-family: var(--body);
-            font-size: 0.95rem;
-            color: var(--ink);
-            background: var(--paper);
-            border: 1px solid var(--line-strong);
-            border-radius: var(--radius-sm);
-            padding: 12px 14px;
-            outline: none;
-            width: 100%;
-            transition: border-color .3s var(--ease);
-        }
-        .contact-form input:focus,
-        .contact-form textarea:focus { border-color: var(--gold); }
+        .contact-form label { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); }
+        .contact-form input, .contact-form textarea { font-family: var(--body); font-size: 0.95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 12px 14px; outline: none; width: 100%; transition: border-color .3s var(--ease); }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); }
         .contact-form textarea { min-height: 120px; resize: vertical; }
         .contact-form .btn { align-self: flex-start; }
-        .form-note {
-            font-family: var(--mono);
-            font-size: 0.64rem;
-            letter-spacing: 0.06em;
-            color: var(--ink-mute);
-            line-height: 1.6;
-        }
+        .form-note { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em; color: var(--ink-mute); line-height: 1.6; }
 
         /* FOOTER */
         .footer { border-top: 1px solid var(--line); padding: 32px 0; }
-        .footer .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
+        .footer .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
         .footer-name { font-family: var(--display); font-size: 1rem; letter-spacing: 0.06em; color: var(--ink); }
-        .footer-tagline {
-            font-family: var(--mono);
-            font-size: 0.66rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-        }
+        .footer-tagline { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
         .footer-copy { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--ink-mute); }
 
         /* REVEAL */
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity .8s var(--ease), transform .8s var(--ease);
-        }
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
         .reveal.is-visible { opacity: 1; transform: translateY(0); }
         @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-
 
         /* DEMONSTRAÇÃO MOBILE-FIRST */
         .nav .container { position: relative; }
@@ -641,17 +506,17 @@
         .hero-visual figcaption span, .timeline-visual figcaption { font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; color: var(--ink-mute); }
         .hero-visual figcaption strong { font-weight: 500; font-size: .84rem; color: var(--ink); }
         .project-media { isolation: isolate; }
-        .project-media img { transition: transform .5s var(--ease); }
-        .project-card:hover .project-media img { transform: scale(1.035); }
         .demo-stamp { position: absolute; z-index: 2; left: 12px; bottom: 12px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; color: white; background: rgba(14,14,16,.68); font-family: var(--mono); font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; }
         .lab-feature { display: grid; grid-template-columns: 1.1fr .9fr; align-items: stretch; margin: 0 0 28px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--paper-alt); }
-        .lab-feature > img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; }
+        .lab-feature > img,
+        .lab-feature > video { width: 100%; height: 100%; min-height: 250px; object-fit: cover; }
         .lab-feature-copy { align-self: center; padding: clamp(22px, 4vw, 42px); }
         .lab-feature-copy .section-label { margin-bottom: 12px; }
         .lab-feature-copy h3 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 12px; }
         .lab-feature-copy p { font-size: .92rem; }
         .timeline-visual { margin: 0 0 24px; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--paper-alt); }
-        .timeline-visual img { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; }
+        .timeline-visual img,
+        .timeline-visual video { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; }
         .timeline-visual figcaption { padding: 10px 14px; }
         @media (max-width: 860px) {
             .nav .container { justify-content: space-between; }
@@ -678,13 +543,14 @@
             .hero-visual img { aspect-ratio: 4 / 3; }
             .project-body { padding: 20px 20px 22px; }
             .lab-feature { grid-template-columns: 1fr; }
-            .lab-feature > img { min-height: 0; aspect-ratio: 4 / 3; }
+            .lab-feature > img,
+            .lab-feature > video { min-height: 0; aspect-ratio: 4 / 3; }
             .lab-feature-copy { padding: 22px; }
-            .timeline-visual img { aspect-ratio: 4 / 3; }
+            .timeline-visual img,
+            .timeline-visual video { aspect-ratio: 4 / 3; }
             .contact-form { padding: 22px; }
             .footer .container { align-items: flex-start; flex-direction: column; }
         }
-
 
         /* INTERAÇÕES */
         .scroll-progress { position: fixed; z-index: 200; inset: 0 0 auto; height: 3px; pointer-events: none; background: transparent; }
@@ -698,8 +564,8 @@
         .project-open span { color: var(--gold); transition: transform .2s ease; }
         .project-open:hover span { transform: translate(3px,-3px); }
         .lab-gallery { position: relative; margin: 0; min-height: 270px; overflow: hidden; background: var(--paper-alt); }
-        .lab-gallery img { width: 100%; height: 100%; min-height: 270px; object-fit: cover; transition: opacity .2s ease; }
-        .gallery-zoom { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: white; background: rgba(14,14,16,.62); font-size: 1.1rem; cursor: pointer; }
+        .lab-gallery img, .lab-gallery video { width: 100%; height: 100%; min-height: 270px; object-fit: cover; transition: opacity .2s ease; }
+        .gallery-zoom { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: white; background: rgba(14,14,16,.62); font-size: 1.1rem; cursor: pointer; z-index: 5; }
         .gallery-controls { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
         .gallery-controls button { width: 42px; height: 42px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.2rem; cursor: pointer; transition: .2s ease; }
         .gallery-controls button:hover { color: var(--paper); background: var(--ink); }
@@ -713,20 +579,17 @@
         .dialog-copy { align-self: center; padding: clamp(24px, 4vw, 48px); }
         .dialog-copy h2 { margin: 10px 0 14px; }
         .dialog-copy p { font-size: .94rem; }
-        .video-note { margin-top: 22px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: 8px; font-size: .76rem !important; }
-        .video-note code { color: var(--ink); font-size: .72rem; overflow-wrap: anywhere; }
         .dialog-close { position: sticky; z-index: 3; float: right; top: 12px; margin: 12px 12px -50px 0; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 50%; background: rgba(250,247,242,.94); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
         @media (max-width: 700px) {
             .project-filters { margin: -14px 0 22px; }
             .lab-feature { grid-template-columns: 1fr; }
-            .lab-gallery, .lab-gallery img { min-height: 0; aspect-ratio: 4 / 3; }
+            .lab-gallery, .lab-gallery img, .lab-gallery video { min-height: 0; aspect-ratio: 4 / 3; }
             .dialog-layout { grid-template-columns: 1fr; }
             .dialog-media { min-height: 0; }
             .dialog-media img, .dialog-media video { max-height: 44vh; aspect-ratio: 4 / 3; }
             .dialog-copy { padding: 24px 22px 28px; }
         }
-        @media (prefers-reduced-motion: reduce) { .filter-chip, .project-open span, .gallery-controls button, .lab-gallery img { transition: none !important; } }
-
+        @media (prefers-reduced-motion: reduce) { .filter-chip, .project-open span, .gallery-controls button, .lab-gallery img, .lab-gallery video { transition: none !important; } }
 
         /* MODO ESCURO */
         :root[data-theme="dark"] {
@@ -742,16 +605,10 @@
             --line-strong: rgba(245, 240, 232, .23);
         }
         html, body { background-color: var(--paper); color: var(--ink); }
-        body, .nav, .project-card, .lab-cell, .diff-card, .skill-cell, .contact-form, .project-dialog {
-            transition: background-color .25s ease, color .25s ease, border-color .25s ease;
-        }
+        body, .nav, .project-card, .lab-cell, .diff-card, .skill-cell, .contact-form, .project-dialog { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
         .nav { background: rgba(250, 247, 242, .88); }
         :root[data-theme="dark"] .nav { background: rgba(23, 22, 20, .90); }
-        .theme-toggle {
-            margin-left: auto; display: grid; place-items: center; width: 42px; height: 42px;
-            flex: 0 0 auto; border: 1px solid var(--line-strong); border-radius: 50%;
-            background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
-        }
+        .theme-toggle { margin-left: auto; display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
         .theme-toggle:hover { background: var(--gold-soft); border-color: var(--gold); transform: rotate(-8deg); }
         .theme-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
         .theme-icon--sun { display: none; }
@@ -762,8 +619,7 @@
         :root[data-theme="dark"] .nav-links { background: rgba(23, 22, 20, .98); box-shadow: 0 12px 20px rgba(0, 0, 0, .26); }
         :root[data-theme="dark"] .dialog-close { background: rgba(33, 31, 27, .96); }
         :root[data-theme="dark"] .carousel-arrow { background: rgba(33,31,27,.94); }
-        :root[data-theme="dark"] input::placeholder,
-        :root[data-theme="dark"] textarea::placeholder { color: #958B7E; }
+        :root[data-theme="dark"] input::placeholder, :root[data-theme="dark"] textarea::placeholder { color: #958B7E; }
         @media (max-width: 860px) {
             .nav-links { margin-left: 0; }
             .theme-toggle { margin-left: auto; }
@@ -826,8 +682,9 @@
                     </div>
                 </div>
                 <figure class="hero-visual reveal">
-                    <img src="assets/hero-retrato-ficticio.webp" alt="Retrato fictício de demonstração: profissional criativo em um estúdio de beleza e tecnologia" fetchpriority="high">
-                    <figcaption><span>Imagem fictícia para demonstração</span><strong>Substitua pelo seu retrato</strong></figcaption>
+                    <!-- Mantida a imagem estática no Hero -->
+                    <img src="assets/hero-retrato-ficticio.webp" alt="Retrato de Márcio Maker, desenvolvedor e designer, em seu estúdio" fetchpriority="high">
+                    <figcaption><span>Imagem conceitual</span><strong>Desenvolvedor & Designer</strong></figcaption>
                 </figure>
                 </div>
             </div>
@@ -896,10 +753,12 @@
                 </div>
                 <div class="carousel" id="projetos-carousel">
                     <div class="project-grid" id="projetos-track" tabindex="0" aria-label="Carrossel de projetos">
-                        <!-- HairOS (preservado integralmente) -->
+                        <!-- HairOS -->
                         <article class="project-card reveal" data-category="beauty">
                             <figure class="project-media" aria-label="Prévia visual do projeto HairOS">
-                                <img src="assets/hairos-mockup.webp" alt="Mockup fictício de uma interface móvel para o conceito HairOS" loading="lazy">
+                                <video autoplay muted loop playsinline>
+                                    <source src="assets/hairos-demo.mp4" type="video/mp4">
+                                </video>
                                 <span class="demo-stamp">Conceito fictício</span>
                             </figure>
                             <div class="project-body">
@@ -909,14 +768,16 @@
                                     Ecossistema de conteúdo, inspiração, educação e experiências digitais para o mercado da beleza. Reúne visagismo, colorimetria e referências em uma plataforma pensada para profissionais e entusiastas.
                                 </p>
                                 <span class="p-status">Status: <strong>em desenvolvimento</strong></span>
-                                <button class="project-open" type="button" data-title="HairOS" data-tag="Beauty Tech · Produto" data-description="Ecossistema de conteúdo, inspiração e educação para o mercado da beleza. Este mockup é fictício; troque pela captura real quando tiver a interface pronta." data-image="assets/hairos-mockup.webp" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                                <button class="project-open" type="button" data-title="HairOS" data-tag="Beauty Tech · Produto" data-description="Ecossistema de conteúdo, inspiração e educação para o mercado da beleza. Este mockup é fictício; troque pela captura real quando tiver a interface pronta." data-video="assets/hairos-demo.mp4">Explorar conceito <span aria-hidden="true">↗</span></button>
                             </div>
                         </article>
 
                         <!-- IA Generativa & Criação Visual -->
                         <article class="project-card reveal" data-category="ai">
                             <figure class="project-media" aria-label="Prévia visual do projeto IA Generativa e Criação Visual">
-                                <img src="assets/ia-criacao-visual.webp" alt="Composição conceitual abstrata representando criação visual com inteligência artificial, com formas, cor e luz" loading="lazy">
+                                <video autoplay muted loop playsinline>
+                                    <source src="assets/ia-motion.mp4" type="video/mp4">
+                                </video>
                                 <span class="demo-stamp">Conceito ilustrativo</span>
                             </figure>
                             <div class="project-body">
@@ -926,14 +787,16 @@
                                     Exploração prática de inteligência artificial generativa aplicada à criação de imagens, vídeos, personagens, avatares e narrativas visuais. Experimentos que conectam criatividade, tecnologia e comunicação digital.
                                 </p>
                                 <span class="p-status">Status: <strong>laboratório criativo contínuo</strong></span>
-                                <button class="project-open" type="button" data-title="IA Generativa &amp; Criação Visual" data-tag="IA · Conteúdo · Storytelling" data-description="Exploração prática de inteligência artificial generativa aplicada à criação de imagens, vídeos, personagens, avatares e narrativas visuais. Um laboratório criativo em evolução — as imagens exibidas são conceituais e ilustrativas." data-image="assets/ia-criacao-visual.webp" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                                <button class="project-open" type="button" data-title="IA Generativa &amp; Criação Visual" data-tag="IA · Conteúdo · Storytelling" data-description="Exploração prática de inteligência artificial generativa aplicada à criação de imagens, vídeos, personagens, avatares e narrativas visuais. Um laboratório criativo em evolução — as imagens exibidas são conceituais e ilustrativas." data-video="assets/ia-motion.mp4">Explorar conceito <span aria-hidden="true">↗</span></button>
                             </div>
                         </article>
 
                         <!-- Desenvolvimento de Interfaces -->
                         <article class="project-card reveal" data-category="ai">
                             <figure class="project-media" aria-label="Prévia visual do projeto Desenvolvimento de Interfaces">
-                                <img src="assets/dev-interfaces.webp" alt="Composição conceitual de uma interface digital moderna com telas, componentes e elementos de design de produto" loading="lazy">
+                                <video autoplay muted loop playsinline>
+                                    <source src="assets/dev-demo.mp4" type="video/mp4">
+                                </video>
                                 <span class="demo-stamp">Conceito ilustrativo</span>
                             </figure>
                             <div class="project-body">
@@ -943,7 +806,7 @@
                                     Desenvolvimento de interfaces e protótipos digitais com foco em experiência do usuário, organização visual, responsividade e funcionalidade. Um espaço para transformar ideias em experiências digitais.
                                 </p>
                                 <span class="p-status">Status: <strong>projetos e protótipos em evolução</strong></span>
-                                <button class="project-open" type="button" data-title="Desenvolvimento de Interfaces" data-tag="Front-End · UX · Produto Digital" data-description="Desenvolvimento de interfaces e protótipos digitais com foco em experiência do usuário, organização visual, responsividade e funcionalidade. Projetos e protótipos em evolução — imagem conceitual ilustrativa." data-image="assets/dev-interfaces.webp" data-video="">Explorar conceito <span aria-hidden="true">↗</span></button>
+                                <button class="project-open" type="button" data-title="Desenvolvimento de Interfaces" data-tag="Front-End · UX · Produto Digital" data-description="Desenvolvimento de interfaces e protótipos digitais com foco em experiência do usuário, organização visual, responsividade e funcionalidade. Projetos e protótipos em evolução — imagem conceitual ilustrativa." data-video="assets/dev-demo.mp4">Explorar conceito <span aria-hidden="true">↗</span></button>
                             </div>
                         </article>
                     </div>
@@ -967,14 +830,17 @@
                     </p>
                 </div>
                 <div class="lab-feature reveal">
-                    <figure class="lab-gallery">
-                        <img id="lab-image" src="assets/lab-visual.webp" alt="Experimento visual fictício com beleza, cor e inteligência artificial" loading="lazy">
+                    <figure class="lab-gallery" id="lab-gallery-container">
+                        <!-- O PRIMEIRO VÍDEO JÁ ESTÁ AQUI NO HTML -->
+                        <video id="lab-media" autoplay muted loop playsinline>
+                            <source src="assets/laboratorio.mp4" type="video/mp4">
+                        </video>
                         <button class="gallery-zoom" id="lab-zoom" type="button" aria-label="Ampliar imagem do laboratório">↗</button>
                     </figure>
                     <div class="lab-feature-copy">
-                        <span class="section-label">Galeria interativa · imagens fictícias</span>
-                        <h3 id="gallery-title">Ideias ganham forma quando são experimentadas.</h3>
-                        <p>Toque nas setas para navegar pelos conceitos visuais. Substitua as imagens de exemplo por trabalhos autorais ou stills dos seus vídeos.</p>
+                        <span class="section-label">Galeria interativa · imagens conceituais</span>
+                        <h3 id="gallery-title">Estudos de cor e imagem</h3>
+                        <p>Toque nas setas para navegar pelos conceitos visuais.</p>
                         <div class="gallery-controls">
                             <button type="button" id="gallery-prev" aria-label="Imagem anterior">←</button>
                             <span id="gallery-count" aria-live="polite">1 / 3</span>
@@ -1022,7 +888,6 @@
                     </p>
                 </div>
                 <div class="skills-grid reveal">
-
                     <div class="skill-cell">
                         <h3>Desenvolvimento</h3>
                         <div class="skill-group">
@@ -1093,7 +958,6 @@
                             </ul>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -1137,8 +1001,10 @@
                     <h2>Uma linha do tempo integrada</h2>
                 </div>
                 <figure class="timeline-visual reveal">
-                    <img src="assets/salao-trajetoria.webp" alt="Imagem fictícia de um profissional trabalhando em um salão, representando a trajetória na beleza" loading="lazy">
-                    <figcaption>Imagem ilustrativa — troque por uma foto real do seu trabalho, se desejar.</figcaption>
+                    <video autoplay muted loop playsinline>
+                        <source src="assets/salao-trajetoria.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Imagem ilustrativa do ecossistema Beauty Tech.</figcaption>
                 </figure>
                 <div class="timeline reveal">
                     <div class="timeline-item">
@@ -1195,7 +1061,6 @@
                                 <span>E-mail — contato@marciomaker.com</span>
                                 <span class="arrow" aria-hidden="true">↗</span>
                             </a>
-                            <!-- CONFIRMAR URL REAL DO LINKEDIN ANTES DE PUBLICAR -->
                             <a href="https://www.linkedin.com/in/marciomaker" target="_blank" rel="noopener noreferrer">
                                 <span>LinkedIn — /in/marciomaker</span>
                                 <span class="arrow" aria-hidden="true">↗</span>
@@ -1210,10 +1075,7 @@
                             </a>
                         </div>
                     </div>
-                    <form class="contact-form reveal"
-                          action="mailto:contato@marciomaker.com"
-                          method="post"
-                          enctype="text/plain">
+                    <form class="contact-form reveal" action="mailto:contato@marciomaker.com" method="post" enctype="text/plain">
                         <div class="field">
                             <label for="name">Nome</label>
                             <input type="text" id="name" name="name" placeholder="Seu nome" required>
@@ -1228,7 +1090,7 @@
                         </div>
                         <button type="submit" class="btn">Abrir e-mail</button>
                         <p class="form-note">
-                            Este formulário abre seu cliente de e-mail com a mensagem pronta — não há envio automático. Você também pode escrever diretamente para <strong>contato@marciomaker.com</strong>.
+                            Este formulário abre seu cliente de e-mail com a mensagem pronta. Você também pode escrever diretamente para <strong>contato@marciomaker.com</strong>.
                         </p>
                     </form>
                 </div>
@@ -1237,20 +1099,17 @@
 
     </main>
 
+    <!-- MODAL DE PROJETO (Apenas Vídeo) -->
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
         <button class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
         <div class="dialog-layout">
             <div class="dialog-media">
-                <img id="dialog-poster" src="" alt="">
-                <video id="dialog-video" controls playsinline preload="none" hidden></video>
+                <video id="dialog-video" controls playsinline preload="none"></video>
             </div>
             <div class="dialog-copy">
                 <span class="p-tag" id="dialog-tag"></span>
                 <h2 id="dialog-title"></h2>
                 <p id="dialog-description"></p>
-                <p class="video-note" id="video-note" aria-live="polite">
-                    Este espaço está pronto para um vídeo. Quando tiver o arquivo, coloque-o na pasta <code>videos</code> e preencha <code>data-video="videos/seu-video.mp4"</code> no botão deste projeto.
-                </p>
             </div>
         </div>
     </dialog>
@@ -1282,7 +1141,8 @@
                     });
                 });
             }
-            // Tema claro/escuro persistido no navegador.
+            
+            // Tema claro/escuro
             const themeButton = document.getElementById('theme-toggle');
             const themeMeta = document.querySelector('meta[name="theme-color"]');
             function applyTheme(theme, save) {
@@ -1299,7 +1159,7 @@
                 applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
             });
 
-            // Progresso de leitura da página.
+            // Progresso de leitura
             const progress = document.querySelector('.scroll-progress span');
             function updateProgress() {
                 const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -1309,7 +1169,7 @@
             window.addEventListener('scroll', updateProgress, { passive: true });
             updateProgress();
 
-            // Filtros de projetos por categoria.
+            // Filtros de projetos
             const filterButtons = document.querySelectorAll('.filter-chip');
             const projectCards = document.querySelectorAll('.project-card');
             filterButtons.forEach(function (button) {
@@ -1323,14 +1183,13 @@
                     projectCards.forEach(function (card) {
                         card.hidden = filter !== 'all' && card.dataset.category !== filter;
                     });
-                    // Ao filtrar, reposiciona o carrossel no início.
                     const track = document.getElementById('projetos-track');
                     if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
                     syncCarouselDots();
                 });
             });
 
-            // ---------- Carrossel de Projetos (mobile) ----------
+            // Carrossel de Projetos (mobile)
             const track = document.getElementById('projetos-track');
             const dotsWrap = document.getElementById('projetos-dots');
             const prevBtn = document.getElementById('projetos-prev');
@@ -1393,7 +1252,6 @@
             if (nextBtn) nextBtn.addEventListener('click', function () { goToCard(1); });
             if (track) {
                 track.addEventListener('scroll', function () { window.requestAnimationFrame(syncCarouselDots); }, { passive: true });
-                // Swipe básico (arrastar) para desktop e fallback.
                 let startX = 0, startScroll = 0, dragging = false;
                 track.addEventListener('pointerdown', function (e) {
                     if (e.pointerType === 'mouse') return;
@@ -1409,38 +1267,29 @@
             buildDots();
             window.addEventListener('resize', syncCarouselDots);
 
-            // Modal de projeto: imagem agora; vídeo opcional quando o arquivo existir.
+            // Modal de projeto (Apenas Vídeo)
             const dialog = document.getElementById('project-dialog');
-            const poster = document.getElementById('dialog-poster');
             const video = document.getElementById('dialog-video');
-            const note = document.getElementById('video-note');
             const dialogTitle = document.getElementById('dialog-title');
             const dialogTag = document.getElementById('dialog-tag');
             const dialogDescription = document.getElementById('dialog-description');
+            
             function openDetails(data) {
                 dialogTitle.textContent = data.title;
                 dialogTag.textContent = data.tag || 'Galeria visual';
                 dialogDescription.textContent = data.description || '';
-                poster.src = data.image;
-                poster.alt = data.title + ' — imagem conceitual';
-                poster.hidden = false;
+                
                 video.pause();
                 video.removeAttribute('src');
                 video.load();
-                video.hidden = true;
+
                 if (data.video) {
                     video.src = data.video;
-                    video.poster = data.image;
-                    video.hidden = false;
-                    poster.hidden = true;
-                    note.hidden = true;
                     video.load();
-                } else {
-                    note.hidden = false;
-                    note.innerHTML = 'Espaço para vídeo pronto. Adicione seu arquivo à pasta <code>videos</code> e preencha <code>data-video="videos/seu-video.mp4"</code> no botão deste projeto.';
                 }
                 dialog.showModal();
             }
+            
             document.querySelectorAll('.project-open').forEach(function (button) {
                 button.addEventListener('click', function () { openDetails(button.dataset); });
             });
@@ -1448,44 +1297,67 @@
             dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
             dialog.addEventListener('close', function () { video.pause(); });
 
-            // Galeria com setas (toque ou teclado) e visualização ampliada.
-            const slides = [
-                { image: 'assets/lab-visual.webp', title: 'Estudos de cor e imagem', alt: 'Imagem fictícia de experimentação visual com cabelo e cor' },
-                { image: 'assets/hairos-mockup.webp', title: 'Conceitos de produto digital', alt: 'Mockup fictício de interface mobile para Beauty Tech' },
-                { image: 'assets/ia-criacao-visual.webp', title: 'Direção visual com IA', alt: 'Composição conceitual de criação visual com inteligência artificial' }
+            // Galeria do Laboratório (Apenas Vídeos)
+            const gallerySlides = [
+                { 
+                    src: 'assets/lab-visual_2.mp4', 
+                    title: 'Estudos de cor e imagem', 
+                    alt: 'Experimento visual em vídeo' 
+                },
+                { 
+                    src: 'assets/ia-motion.mp4', 
+                    title: 'Direção visual com IA', 
+                    alt: 'Composição abstrata em vídeo' 
+                },
+                { 
+                    src: 'assets/dev-demo.mp4', 
+                    title: 'Exploração de interfaces', 
+                    alt: 'Composição de interface em vídeo' 
+                }
             ];
+            
             let slideIndex = 0;
-            const labImage = document.getElementById('lab-image');
+            const labContainer = document.getElementById('lab-gallery-container');
+            const labMedia = document.getElementById('lab-media');
             const galleryTitle = document.getElementById('gallery-title');
             const galleryCount = document.getElementById('gallery-count');
+
             function showSlide(index) {
-                slideIndex = (index + slides.length) % slides.length;
-                labImage.style.opacity = '0.35';
+                slideIndex = (index + gallerySlides.length) % gallerySlides.length;
+                const slide = gallerySlides[slideIndex];
+                
+                labMedia.style.opacity = '0.35';
+                
                 window.setTimeout(function () {
-                    labImage.src = slides[slideIndex].image;
-                    labImage.alt = slides[slideIndex].alt;
-                    galleryTitle.textContent = slides[slideIndex].title;
-                    galleryCount.textContent = (slideIndex + 1) + ' / ' + slides.length;
-                    labImage.style.opacity = '1';
-                }, 100);
+                    labMedia.src = slide.src;
+                    labMedia.load(); // Força o carregamento do novo vídeo
+                    galleryTitle.textContent = slide.title;
+                    galleryCount.textContent = (slideIndex + 1) + ' / ' + gallerySlides.length;
+                    labMedia.style.opacity = '1';
+                }, 150);
             }
+
             document.getElementById('gallery-prev').addEventListener('click', function () { showSlide(slideIndex - 1); });
             document.getElementById('gallery-next').addEventListener('click', function () { showSlide(slideIndex + 1); });
+            
             document.getElementById('lab-zoom').addEventListener('click', function () {
-                openDetails({ title: slides[slideIndex].title, tag: 'Galeria visual · imagem fictícia', image: slides[slideIndex].image, description: 'Visual demonstrativo. Troque este arquivo pela sua imagem ou por uma capa de vídeo.' });
+                const slide = gallerySlides[slideIndex];
+                openDetails({ 
+                    title: slide.title, 
+                    tag: 'Galeria visual · vídeo', 
+                    video: slide.src,
+                    description: 'Visual demonstrativo do laboratório criativo.' 
+                });
             });
 
-            // Swipe na galeria do laboratório (mobile)
-            const labFigure = document.querySelector('.lab-gallery');
-            if (labFigure) {
-                let lx = 0;
-                labFigure.addEventListener('pointerdown', function (e) { lx = e.clientX; });
-                labFigure.addEventListener('pointerup', function (e) {
-                    const dx = e.clientX - lx;
-                    if (Math.abs(dx) > 40) showSlide(slideIndex + (dx < 0 ? 1 : -1));
-                });
-            }
+            labContainer.addEventListener('pointerdown', function (e) { lx = e.clientX; });
+            let lx = 0;
+            labContainer.addEventListener('pointerup', function (e) {
+                const dx = e.clientX - lx;
+                if (Math.abs(dx) > 40) showSlide(slideIndex + (dx < 0 ? 1 : -1));
+            });
 
+            // Animações de entrada
             const items = document.querySelectorAll('.reveal');
             if (!('IntersectionObserver' in window)) {
                 items.forEach(function (el) { el.classList.add('is-visible'); });
